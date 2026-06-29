@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Heading";
+  src: url(/public/Fonts/Heading/biggerdisplay.otf);
+}
+
+@font-face {
+  font-family: "SubHeading";
+  src: url(/public/Fonts/SubHeading/SFPRODISPLAYMEDIUM.OTF);
+}
+
+
+@font-face {
+  font-family: "SubHeading1";
+  src: url(/public/Fonts/SubHeading/SFPRODISPLAYBOLD.OTF);
+}
