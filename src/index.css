@@ -15,3 +15,19 @@
   font-family: "SubHeading1";
   src: url(/public/Fonts/SubHeading/SFPRODISPLAYBOLD.OTF);
 }
+
+@font-face {
+  font-family: "Dev";
+  src: url(/public/Fonts/SubHeading/SFPRODISPLAYBOLD.OTF);
+}
+
+@font-face {
+  font-family: "Phonk";
+  src: url(/public/Fonts/Phonk\ Regular.otf);
+}
+
+@font-face {
+  font-family: "IntegralCF";
+  src: url(/public/Fonts/Heading/IntegralCF-Regular.otf);
+}
+

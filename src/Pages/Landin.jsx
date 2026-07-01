@@ -1,9 +1,18 @@
 import React from "react";
+import NoiseGrain from "../Componets/NoiseGrain";
 
 const Landin = () => {
   return (
     <section className="w-full h-screen">
       <div className="MAIN w-full h-screen relative">
+        <NoiseGrain
+          opacity={0.2}
+          blendMode="overlay"
+          size={2}
+          type="film"
+          contrast={150}
+          brightness={100}
+        />
         <div className="BG overflow-hidden z-0">
           <img
             className="lg:w-full lg:h-screen w-full h-screen object-cover"
@@ -12,7 +21,99 @@ const Landin = () => {
           />
         </div>
 
-        <div className="Text absolute w-full h-screen inset-0 text-white flex justify-between">
+        <div className="CONTENT w-full h-screen absolute inset-0 overflow-hidden">
+          <div className="UPPEER-SECTION w-full h-[50%] ">
+            <div className="TopLine-Container">
+              <div className="TOP-LINE flex justify-end">
+                <div className="bg-white w-[50%] h-2"></div>
+              </div>
+
+              <div className="TOP-CENTER  absolute -top-4 left-1/2 cursor-pointer">
+                <div className="lg:w-34 lg:h-12 w-30 h-10 md:w-34 md:h-12 rounded-full bg-white flex items-center pt-4 justify-center">
+                  <h1 className=" uppercase font-[IntegralCF] text-[13px]">
+                    Menu
+                  </h1>
+                </div>
+              </div>
+            </div>
+
+            <div className=" ABOVE lg:block hidden">
+              <div className="  w-full  flex justify-center relative  ">
+              <div className=" absolute w-80 h-14 bg-white top-52 translate-x-50 -rotate-12 mix-blend-soft-light flex justify-center items-center">
+                <h1 className="text-black font-[Phonk]">I KNOW STUFF</h1>
+              </div>
+
+              <div className=" absolute w-80 h-14 bg-white top-85 translate-x-60 -rotate-12 mix-blend-soft-light flex justify-center items-center">
+                <h1 className="text-black font-[Phonk]">THAT AI DONT</h1>
+              </div>
+              
+            </div>
+            </div>
+
+            <div className="HEADING flex flex-col md:flex-col lg:flex-row lg:justify-between px-8 pt-12 gap-8">
+              <h1 className="self-start lg:self-auto lg:text-[1.2vw] text-[3.2vw] md:text-[2.5vw] font-[IntegralCF] italic uppercase text-[#EDB03A] flex flex-col">
+                <span>Didn't plan on becoming a creative.</span>
+                <span> bored with ordinary.</span>
+                <span>Now I make things people stick around for.</span>
+              </h1>
+
+              <h1 className="self-end lg:self-auto flex flex-col text-center lg:text-center lg:text-[2vw] text-[4vw] md:text-[3.5vw] font-[IntegralCF] uppercase text-white mix-blend-soft-light">
+                <span>Folks like</span>
+                <span>to talk.</span>
+                <span>I like</span>
+                <span>to finish.</span>
+              </h1>
+            </div>
+          </div>
+
+          <div className="BOTTOM-SECTION w-full h-[50%]  flex flex-col justify-end">
+            <div className="HEADING flex  md:flex-col lg:flex-row lg:justify-between px-8  items-end">
+              {/* Left Side */}
+              <h1 className="self-start lg:self-auto font-[Heading] uppercase text-white lg:text-[14vw] text-[30vw] leading-none h-60">
+                SUYASH
+              </h1>
+
+              {/* Right Side */}
+              <h1 className="self-end lg:self-auto flex flex-col items-start   text-white uppercase leading-none pb-8">
+                <span className="font-[SubHeading] lg:text-[0.8vw] text-[3vw]">
+                  ARCHIVE // 001
+                </span>
+
+                <span className="font-[SubHeading] lg:text-[0.8vw] text-[3vw]">
+                  SERGIO FX
+                </span>
+
+                <span className="font-[SubHeading] lg:text-[0.8vw] text-[3vw]">
+                  CREATIVE DEVELOPER
+                </span>
+              </h1>
+            </div>
+            <div className="TopLine-Container">
+              <div className="TOP-LINE ">
+                <div className="bg-white w-[50%] h-2"></div>
+              </div>
+
+              <div className="TOP-CENTER  absolute -bottom-4 right-1/2 cursor-pointer">
+                <div className="lg:w-34 lg:h-12 w-30 h-10 md:w-34 md:h-12 rounded-full bg-white flex justify-center items-center pb-4">
+                  <h1 className=" uppercase font-[IntegralCF] text-[12px]">
+                    Let's Talk
+                  </h1>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Landin;
+
+{
+  /**
+  
+  <div className="Text absolute w-full h-screen inset-0 text-white flex justify-between ">
           <div className="UpperSection w-full h-screen flex  justify-between">
             <div className="Heading relative w-fit  flex flex-col leading-24  lg:mt-28 md:mt-26 mt-8">
             <h1 className="lg:text-[14vw] text-[26vw]  font-[Heading]  w-fit  lg:pl-8 pl-4  ">
@@ -23,17 +124,44 @@ const Landin = () => {
             </h2>
           </div>
 
-          <div className=" SubHeading w-80 flex justify-center pt-80">
-            <h1 className="font-[SubHeading1] text-[2vw] uppercase flex flex-col text-center gap-2">
-              <span className=" ">I've got a plan.</span>
-              <span>To turn the chaos into order.</span>
-            </h1>
+         <div className="NAV w-full h-30 flex gap-4 justify-end items-center pr-4 font-[SubHeading1]">
+          <div className=" border-white border-0 py-3 px-3 rounded-full text-black">
+            <h1>LET'S MAKE A DEAL</h1>
           </div>
+          
+          
+         </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
-};
 
-export default Landin;
+
+        //
+
+         <div className=" absolute inset-0 w-full h-6 bg-white flex justify-center xl">
+          <div className="w-40 h-12 bg-white rounded-full flex justify-center pt-5">
+            <h1 className="font-[Dev] ">Creative Dev</h1>
+          </div>
+        </div>
+
+        <div className="Text absolute w-full h-screen inset-0 text-white flex justify-between ">
+          <div className="UpperSection w-full h-screen flex  justify-between">
+            <div className="Heading relative w-fit  flex flex-col leading-24  lg:mt-28 md:mt-26 mt-8">
+            <h1 className="lg:text-[14vw] text-[26vw]  font-[Heading]  w-fit  lg:pl-8 pl-4  ">
+              SUYASH
+            </h1>
+          
+          </div>
+
+         <div className="NAV w-full h-30 flex gap-4 justify-end items-center pr-4 font-[SubHeading1]">
+          <div className=" border-white border-0 py-3 px-3 rounded-full text-black">
+            <h1>LET'S MAKE A DEAL</h1>
+          </div>
+          
+          
+         </div>
+          </div>
+        </div>
+
+  
+  */
+}
