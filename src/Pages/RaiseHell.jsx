@@ -4,16 +4,20 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scale } from "framer-motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const RaiseHell = () => {
+
+  // Col Text Ref
   const SectionRef = useRef(null);
   const FirstColText = useRef(null);
   const SecondRefText = useRef(null);
   const ThirdColText = useRef(null);
   const FloatingRef = useRef(null);
 
+  // Hover Images Ref
   const story1Ref = useRef(null);
   const story2Ref = useRef(null);
 
@@ -26,11 +30,15 @@ const RaiseHell = () => {
   const person1Ref = useRef(null);
   const person2Ref = useRef(null);
 
-  // Refs for the hoverable heading text (scale-up effect)
-  const text1Ref = useRef(null); // Storytelling
-  const text2Ref = useRef(null); // Product Stories
-  const text3Ref = useRef(null); // Brand Worlds
-  const text4Ref = useRef(null); // Personal Legends
+  // Hover Text Ref
+
+  const StoryText = useRef(null);
+const ProductText = useRef(null);
+const BrandText = useRef(null);
+const PersonText = useRef(null);
+
+
+// Hover Images Function
 
   useGSAP(() => {
     gsap.set(
@@ -51,14 +59,11 @@ const RaiseHell = () => {
   });
 
   const showImages = (leftImg, rightImg) => {
-    gsap.killTweensOf([leftImg, rightImg]);
+    gsap.killTweensOf([leftImg, rightImg]); // cancel any pending hide/show tween
 
     gsap.fromTo(
       leftImg,
-      {
-        x: -400,
-        autoAlpha: 0,
-      },
+      { x: -400, autoAlpha: 0 },
       {
         x: 0,
         autoAlpha: 1,
@@ -70,10 +75,7 @@ const RaiseHell = () => {
 
     gsap.fromTo(
       rightImg,
-      {
-        x: 400,
-        autoAlpha: 0,
-      },
+      { x: 400, autoAlpha: 0 },
       {
         x: 0,
         autoAlpha: 1,
@@ -85,7 +87,7 @@ const RaiseHell = () => {
   };
 
   const hideImages = (leftImg, rightImg) => {
-    gsap.killTweensOf([leftImg, rightImg]);
+    gsap.killTweensOf([leftImg, rightImg]); // cancel any pending show tween
 
     gsap.to(leftImg, {
       x: -400,
@@ -104,26 +106,31 @@ const RaiseHell = () => {
     });
   };
 
-  // Scale-up hover effect for headings
-  const scaleUp = (el) => {
-    gsap.killTweensOf(el);
-    gsap.to(el, {
-      scale: 1.15,
-      duration: 0.4,
-      ease: "back.out(2)",
-      overwrite: "auto",
-    });
-  };
+// Hover Text Function
 
-  const scaleDown = (el) => {
-    gsap.killTweensOf(el);
-    gsap.to(el, {
-      scale: 1,
-      duration: 0.4,
-      ease: "power3.out",
-      overwrite: "auto",
-    });
-  };
+const scaleUp = (ref)=>{
+  gsap.killTweensOf(ref);
+
+  gsap.to(ref,{
+    scale:1.2,
+    ease:"back.out(2)",
+    duration:0.8
+  })
+
+}
+
+const scaleDown = (ref)=>{
+  gsap.killTweensOf(ref);
+
+  gsap.to(ref,{
+    scale:1,
+    ease:"back.out(2)",
+    duration:0.8
+  })
+
+}
+
+  // Basic Gsap Animation
 
   useGSAP(
     () => {
@@ -270,60 +277,52 @@ const RaiseHell = () => {
               className="FirstCol w-full flex justify-between lg:text-[1vw] md:text-[2.5vw] text-[3vw] font-[SubHeading]  p-8 "
             >
               <div className="flex flex-col gap-2 cursor-pointer">
-                <h1
-                  ref={text1Ref}
-                  className="transform-gpu origin-left will-change-transform inline-block w-fit"
-                  onMouseEnter={() => {
-                    showImages(story1Ref.current, story2Ref.current);
-                    scaleUp(text1Ref.current);
+                <h1 ref={StoryText}
+                  onMouseEnter={() =>{
+                    showImages(story1Ref.current, story2Ref.current),
+                    scaleUp(StoryText.current)
                   }}
-                  onMouseLeave={() => {
-                    hideImages(story1Ref.current, story2Ref.current);
-                    scaleDown(text1Ref.current);
+                  onMouseLeave={() =>{
+                    hideImages(story1Ref.current, story2Ref.current),
+                    scaleDown(StoryText.current)
                   }}
                 >
                   Storytelling
                 </h1>
-                <h1
-                  ref={text2Ref}
-                  className="transform-gpu origin-left will-change-transform inline-block w-fit"
-                  onMouseEnter={() => {
-                    showImages(product2Ref.current, product1Ref.current);
-                    scaleUp(text2Ref.current);
+                <h1 ref={ProductText}
+                  onMouseEnter={() =>{
+                    showImages(product2Ref.current, product1Ref.current),
+                    scaleUp(ProductText.current)
                   }}
-                  onMouseLeave={() => {
-                    hideImages(product2Ref.current, product1Ref.current);
-                    scaleDown(text2Ref.current);
+                  onMouseLeave={() =>{
+                    hideImages(product2Ref.current, product1Ref.current),
+                    scaleDown(ProductText.current)
                   }}
                 >
                   Product Stories
                 </h1>
               </div>
               <div className="flex flex-col gap-2 cursor-pointer">
-                <h1
-                  ref={text3Ref}
-                  className="transform-gpu origin-right will-change-transform inline-block w-fit"
-                  onMouseEnter={() => {
-                    showImages(brand1Ref.current, brand2Ref.current);
-                    scaleUp(text3Ref.current);
+                <h1 ref={BrandText}
+                  onMouseEnter={() =>{
+                    showImages(brand1Ref.current, brand2Ref.current),
+                    scaleUp(BrandText.current)
                   }}
-                  onMouseLeave={() => {
-                    hideImages(brand1Ref.current, brand2Ref.current);
-                    scaleDown(text3Ref.current);
+                  onMouseLeave={() =>{
+                    hideImages(brand1Ref.current, brand2Ref.current),
+                    scaleDown(BrandText.current)
                   }}
                 >
                   Brand Worlds
                 </h1>
-                <h1
-                  ref={text4Ref}
-                  className="transform-gpu origin-right will-change-transform inline-block w-fit"
-                  onMouseEnter={() => {
-                    showImages(person1Ref.current, person2Ref.current);
-                    scaleUp(text4Ref.current);
+                <h1 ref={PersonText}
+                  onMouseEnter={() =>{
+                    showImages(person1Ref.current, person2Ref.current),
+                    scaleUp(PersonText.current)
                   }}
-                  onMouseLeave={() => {
-                    hideImages(person1Ref.current, person2Ref.current);
-                    scaleDown(text4Ref.current);
+                  onMouseLeave={() =>{
+                    hideImages(person1Ref.current, person2Ref.current),
+                    scaleDown(PersonText.current)
                   }}
                 >
                   Personal Legends
