@@ -3,6 +3,7 @@ import NoiseGrain from "../Componets/NoiseGrain";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
+import LiquidBackground from "../Componets/LiquidBackground";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
@@ -129,12 +130,11 @@ const Landin = () => {
           brightness={100}
         />
         <div className="BG overflow-hidden z-0">
-          <img
-            className="lg:w-full lg:h-screen w-full h-screen object-cover"
-            src="Images/Bg1.png"
-            alt=""
-          />
-        </div>
+  <LiquidBackground
+    imageSrc="Images/Bg1.png"
+    className="lg:w-full lg:h-screen w-full h-screen"
+  />
+</div>
 
         <div className="CONTENT w-full h-screen absolute inset-0 overflow-hidden">
           <div className="UPPEER-SECTION w-full h-[50%] ">
