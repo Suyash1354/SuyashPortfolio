@@ -138,8 +138,9 @@ const scaleDown = (ref)=>{
         scrollTrigger: {
           trigger: SectionRef.current,
           start: "top top",
-          end: "bottom bottom",
+          end: "+=200 ",
           markers: true,
+          pin:true,
         },
       });
 
