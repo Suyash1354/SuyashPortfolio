@@ -25,87 +25,90 @@ const Archive = () => {
   const textScale = isMobile ? 220 : 100;
   const textX = isMobile ? 200 : -60;
 
-  useGSAP(
-    () => {
-      gsap.set(TextRef.current, {
-        scale: 1,
-      });
+ useGSAP(
+  () => {
+    gsap.set(TextRef.current, {
+      scale: 1,
+    });
 
-      // Initial state of project
-     
+    // Initial state of project content
+    gsap.set([HeadingRef.current, TagsRef.current, DescRef.current], {
+      opacity: 0,
+      y: 50,
+      filter: "blur(4px)",
+    });
 
-      gsap.set(ImageRef.current, {
-        yPercent: 100,
-      });
+    gsap.set(ImageRef.current, {
+      yPercent: 100,
+    });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: SectionRef.current,
-          start: "top top",
-          end: "+=3000",
-          scrub: true,
-          pin: true,
-        },
-      });
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: SectionRef.current,
+        start: "top top",
+        end: "+=3000",
+        scrub: true,
+        pin: true,
+      },
+    });
 
-      // Archive Zoom
-      tl.to(TextRef.current, {
-        scale: textScale,
-        xPercent: textX,
+    // Archive Zoom
+    tl.to(TextRef.current, {
+      scale: textScale,
+      xPercent: textX,
+      ease: "power4.inOut",
+      duration: 10,
+    });
+
+    tl.to(
+      BgRef.current,
+      {
+        scale: 4,
+        xPercent: 2,
         ease: "power4.inOut",
         duration: 10,
-      });
+      },
+      "<"
+    );
 
-      tl.to(
-        BgRef.current,
-        {
-          scale: 4,
-          xPercent: 2,
-          ease: "power4.inOut",
-          duration: 10,
-        },
-        "<"
-      );
+    // Fade out the whole archive layer
+    tl.to(
+      ContainerOne.current,
+      {
+        autoAlpha: 0,
+        duration: 8,
+        ease: "power4.inOut",
+      },
+      "<3"
+    );
 
-      // Fade orange background
-      tl.to(
-        ContainerOne.current,
-        {
-          backgroundColor: "rgba(219,101,7,0)",
-          duration: 8,
-          ease: "power4.inOut",
-        },
-        "<3"
-      );
+    // Reveal project text
+    tl.to(
+      [HeadingRef.current, TagsRef.current, DescRef.current],
+      {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        stagger: 0.2,
+        duration: 6,
+        ease: "power3.out",
+      },
+      "<5"
+    );
 
-      // Reveal text
-      tl.to(
-        [HeadingRef.current, TagsRef.current, DescRef.current],
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          stagger: 0.2,
-          duration:6,
-          ease: "power3.out",
-        },
-        "<5"
-      );
-
-      // Reveal image
-      tl.to(
-        ImageRef.current,
-        {
-          yPercent: 0,
-          duration: 6,
-          ease: "power4.out",
-        },
-        "<0.2"
-      );
-    },
-    { scope: SectionRef }
-  );
-
+    // Reveal project image
+    tl.to(
+      ImageRef.current,
+      {
+        yPercent: 0,
+        duration: 6,
+        ease: "power4.out",
+      },
+      "<0.2"
+    );
+  },
+  { scope: SectionRef }
+);  
   return (
     <section
       ref={SectionRef}

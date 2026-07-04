@@ -433,3 +433,96 @@ const RaiseHell = () => {
 };
 
 export default RaiseHell;
+
+
+
+
+import React, { useState } from "react";
+
+const projects = [
+  {
+    title: "Breaking Bad",
+    image: "/Images/Projects/breakingbad.png",
+  },
+  {
+    title: "Tapri",
+    image: "/Images/Projects/tapri.png",
+  },
+  {
+    title: "Annie Bloom",
+    image: "/Images/Projects/anniebloom.png",
+  },
+  {
+    title: "Noir Denim",
+    image: "/Images/Projects/noirdenim.png",
+  },
+  {
+    title: "AOT-SAGA",
+    image: "/Images/Projects/aot.png",
+  },
+  {
+    title: "Fracture Store",
+    image: "/Images/Projects/fracturestore.png",
+  },
+];
+
+const Projects = ({ headingRef, tagsRef, descRef, imageRef }) => {
+  const [currentProject, setCurrentProject] = useState(projects[0]);
+
+  return (
+    <section className="w-full h-screen relative z-0">
+      <div className="w-full h-screen bg-[#DB6507] overflow-hidden flex flex-col">
+        <div className="px-10 pt-10 pb-6">
+          <h1
+            ref={headingRef}
+            className="font-[Heading] text-white leading-[0.85] text-[9vw] uppercase"
+          >
+            {currentProject.title}
+          </h1>
+
+          <div
+            ref={tagsRef}
+            className="grid grid-cols-2 gap-3 mt-8 md:flex md:flex-wrap md:items-center uppercase"
+          >
+            {projects.map((project) => (
+              <span
+                key={project.title}
+                
+                onClick={() => setCurrentProject(project)}
+                className={`cursor-pointer w-fit font-[SubHeading] text-xs tracking-wide border rounded-full px-4 py-1.5 ${
+                  currentProject.title === project.title
+                    ? "bg-white text-[#DB6507]"
+                    : "text-white border-white/70"
+                }`}
+              >
+                {project.title}
+              </span>
+            ))}
+          </div>
+          <p
+            ref={descRef}
+            className="font-[SubHeading] text-sm text-white/90 mt-6 max-w-[340px] leading-relaxed"
+          >
+            Branding, digital design & web experiences for ambitious companies.
+            Based in Amsterdam, working worldwide.
+          </p>
+        </div>
+
+        <div
+          ref={imageRef}
+          className="relative flex-1 w-full rounded-t-[32px] overflow-hidden"
+        >
+          <img
+            src={currentProject.image}
+            alt={currentProject.title}
+            className="w-full h-full object-cover"
+          />
+
+          <div className="absolute inset-0 bg-black/10" />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
