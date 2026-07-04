@@ -2,9 +2,10 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import React, { useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 import NoiseGrain from "../Componets/NoiseGrain";
 import Projects from "./Projects";
-import Extra from "./Extra";
+
 gsap.registerPlugin(ScrollTrigger);
 
 const Archive = () => {
@@ -12,62 +13,97 @@ const Archive = () => {
   const TextRef = useRef(null);
   const BgRef = useRef(null);
   const ContainerOne = useRef(null);
-  const ProjectsRef = useRef(null);
 
-  // For Mobile value
+  // Project refs
+  const HeadingRef = useRef(null);
+  const TagsRef = useRef(null);
+  const DescRef = useRef(null);
+  const ImageRef = useRef(null);
+
   const isMobile = window.innerWidth < 768;
 
-const textScale = isMobile ? 220 : 100;
-const textX = isMobile ? 200 : -60;
+  const textScale = isMobile ? 220 : 100;
+  const textX = isMobile ? 200 : -60;
 
   useGSAP(
     () => {
-      gsap.set(TextRef.current, { scale: 1 });
-      
+      gsap.set(TextRef.current, {
+        scale: 1,
+      });
+
+      // Initial state of project
+     
+
+      gsap.set(ImageRef.current, {
+        yPercent: 100,
+      });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: SectionRef.current,
           start: "top top",
-          end: "+=2000",
+          end: "+=3000",
           scrub: true,
           pin: true,
         },
       });
 
-   tl.to(TextRef.current, {
-  scale: textScale,
-  xPercent: textX,
-  ease: "power4.inOut",
-  duration: 10,
-});
+      // Archive Zoom
+      tl.to(TextRef.current, {
+        scale: textScale,
+        xPercent: textX,
+        ease: "power4.inOut",
+        duration: 10,
+      });
 
       tl.to(
         BgRef.current,
         {
-          scale: 4.2,
+          scale: 4,
           xPercent: 2,
           ease: "power4.inOut",
           duration: 10,
         },
-        "<",
+        "<"
       );
 
-      // Fade the orange container away so the cutout reveals Projects behind it
+      // Fade orange background
       tl.to(
         ContainerOne.current,
         {
-          backgroundColor: "rgba(219,101,7,0)", // transparent, same hue faded out
-          duration: 10,
+          backgroundColor: "rgba(219,101,7,0)",
+          duration: 8,
           ease: "power4.inOut",
         },
-        "<3",
+        "<3"
       );
 
-      // Cross-fade Projects in for a smoother reveal than the hole alone
-      
+      // Reveal text
+      tl.to(
+        [HeadingRef.current, TagsRef.current, DescRef.current],
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          stagger: 0.2,
+          duration:6,
+          ease: "power3.out",
+        },
+        "<5"
+      );
+
+      // Reveal image
+      tl.to(
+        ImageRef.current,
+        {
+          yPercent: 0,
+          duration: 6,
+          ease: "power4.out",
+        },
+        "<0.2"
+      );
     },
-    { scope: SectionRef },
+    { scope: SectionRef }
   );
 
   return (
@@ -75,15 +111,22 @@ const textX = isMobile ? 200 : -60;
       ref={SectionRef}
       className="relative w-full h-screen overflow-hidden"
     >
-      {/* Sits behind ContainerOne — revealed through the cutout + fading bg */}
-      <div ref={ProjectsRef} className="absolute inset-0 z-0">
-        <Projects />
-       
+      {/* Project Behind */}
+      <div className="absolute inset-0 z-0">
+        <Projects
+          headingRef={HeadingRef}
+          tagsRef={TagsRef}
+          descRef={DescRef}
+          imageRef={ImageRef}
+        />
       </div>
 
-      <div ref={ContainerOne} className="relative w-full h-screen  z-10">
-        {/* Background */}
-        <div className="absolute inset-0 z-0">
+      {/* Archive */}
+      <div
+        ref={ContainerOne}
+        className="relative w-full h-screen z-10 bg-[#DB6507]"
+      >
+        <div className="absolute inset-0">
           <img
             ref={BgRef}
             className="w-full h-full object-cover"
@@ -92,22 +135,24 @@ const textX = isMobile ? 200 : -60;
           />
         </div>
 
-        {/* Content */}
         <div
           ref={TextRef}
           className="relative z-10 w-full h-full text-white flex flex-col"
         >
-          <div className="Col1 w-full h-[14%] flex justify-center items-end">
+          <div className="w-full h-[14%] flex justify-center items-end">
             <h1 className="font-[SubHeading] lg:text-[1vw] md:text-[2.5vw] text-[3vw]">
               ARCHIVE // 003
             </h1>
           </div>
-          <div className="Col2 w-full h-[40%] flex relative items-end font-[Heading] lg:text-[8vw] text-[10vw] uppercase">
+
+          <div className="w-full h-[40%] flex relative items-end font-[Heading] lg:text-[8vw] text-[10vw] uppercase">
             <h1 className="absolute lg:left-130 md:left-60 left-30">My</h1>
+
             <h1 className="absolute lg:right-105 md:right-60 right-30">
               Kinda
             </h1>
           </div>
+
           <div className="w-full flex justify-center">
             <h1 className="font-[Heading] lg:text-[16vw] md:text-[28vw] text-[26vw] uppercase lg:leading-45 md:leading-40 leading-18">
               Trouble
