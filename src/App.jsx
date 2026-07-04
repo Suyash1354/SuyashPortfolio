@@ -2,7 +2,8 @@ import React from 'react'
 import Landin from './Pages/Landin'
 import RaiseHell from './Pages/RaiseHell'
 import Archive from './Pages/Archive'
-import Extra from './Pages/Extra'
+import Footer from './Pages/Footer'
+
 
 const App = () => {
   return (
@@ -10,7 +11,7 @@ const App = () => {
       <Landin/>
       <RaiseHell/>
       <Archive/>
-       <Extra/>
+       <Footer/>
     </main>
   )
 }
