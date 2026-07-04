@@ -4,6 +4,8 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import LiquidBackground from "../Componets/LiquidBackground";
+import MenuCard from "../Componets/MenuCard";
+import TalkCard from "../Componets/TalkCard";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
@@ -18,24 +20,6 @@ const Landin = () => {
   const SuyashRef = useRef(null);
   const FirstClipRef = useRef(null);
   const SecondClipRef = useRef(null);
-  
-
-  const HoverAnimationRun = (ref, yValue) => {
-    gsap.to(ref.current, {
-      y: yValue,
-      borderRadius: "0px",
-      ease: "expo.out",
-    });
-  };
-
-  const HoverAnimationReverse = (ref) => {
-    gsap.to(ref.current, {
-      y: 0,
-      borderRadius: "32px",
-
-      ease: "expo.out",
-    });
-  };
 
   useGSAP(
     () => {
@@ -112,7 +96,7 @@ const Landin = () => {
           ease: "expo.out",
           stagger: 0.5,
         },
-            "<3.5"
+        "<3.5"
       );
     },
     { scope: SectionRef },
@@ -130,11 +114,11 @@ const Landin = () => {
           brightness={100}
         />
         <div className="BG overflow-hidden z-0">
-  <LiquidBackground
-    imageSrc="Images/Bg1.png"
-    className="lg:w-full lg:h-screen w-full h-screen"
-  />
-</div>
+          <LiquidBackground
+            imageSrc="Images/Bg1.png"
+            className="lg:w-full lg:h-screen w-full h-screen"
+          />
+        </div>
 
         <div className="CONTENT w-full h-screen absolute inset-0 overflow-hidden">
           <div className="UPPEER-SECTION w-full h-[50%] ">
@@ -144,18 +128,8 @@ const Landin = () => {
               </div>
 
               <div className="TOP-CENTER  absolute -top-4 left-1/2 cursor-pointer">
-                <div
-                  onMouseEnter={() => HoverAnimationRun(TopCenterRef, 10)}
-                  onMouseLeave={() => HoverAnimationReverse(TopCenterRef)}
-                  ref={TopCenterRef}
-                  style={{ borderRadius: "32px" }}
-                  className="lg:w-34 lg:h-12 w-30 h-10 md:w-34 md:h-12  bg-white flex items-center pt-4 justify-center"
-                >
-                  <h1 className=" uppercase font-[IntegralCF] text-[13px]">
-                    Menu
-                  </h1>
-                </div>
-              </div>
+  <MenuCard ref={TopCenterRef} />
+</div>
             </div>
 
             <div className=" ABOVE lg:block ">
@@ -239,17 +213,8 @@ const Landin = () => {
               </div>
 
               <div className="TOP-CENTER  absolute -bottom-4 right-1/2 cursor-pointer">
-                <div
-                  onMouseEnter={() => HoverAnimationRun(BottomCenterRef, -10)}
-                  onMouseLeave={() => HoverAnimationReverse(BottomCenterRef)}
-                  ref={BottomCenterRef}
-                  className="lg:w-34 lg:h-12 w-30 h-10 md:w-34 md:h-12 rounded-full bg-white flex justify-center items-center pb-4"
-                >
-                  <h1 className=" uppercase font-[IntegralCF] text-[12px]">
-                    Let's Talk
-                  </h1>
-                </div>
-              </div>
+  <TalkCard ref={BottomCenterRef} />
+</div>
             </div>
           </div>
         </div>
@@ -259,59 +224,3 @@ const Landin = () => {
 };
 
 export default Landin;
-
-{
-  /**
-  
-  <div className="Text absolute w-full h-screen inset-0 text-white flex justify-between ">
-          <div className="UpperSection w-full h-screen flex  justify-between">
-            <div className="Heading relative w-fit  flex flex-col leading-24  lg:mt-28 md:mt-26 mt-8">
-            <h1 className="lg:text-[14vw] text-[26vw]  font-[Heading]  w-fit  lg:pl-8 pl-4  ">
-              SUYASH
-            </h1>
-            <h2 className=" absolute lg:top-24 lg:right-0 top-12 right-0 md:top-22 font-[SubHeading] lg:text-[1vw] text-[4vw] md:text-[2.5vw]">
-              Creative Dev
-            </h2>
-          </div>
-
-         <div className="NAV w-full h-30 flex gap-4 justify-end items-center pr-4 font-[SubHeading1]">
-          <div className=" border-white border-0 py-3 px-3 rounded-full text-black">
-            <h1>LET'S MAKE A DEAL</h1>
-          </div>
-          
-          
-         </div>
-          </div>
-        </div>
-
-
-        //
-
-         <div className=" absolute inset-0 w-full h-6 bg-white flex justify-center xl">
-          <div className="w-40 h-12 bg-white rounded-full flex justify-center pt-5">
-            <h1 className="font-[Dev] ">Creative Dev</h1>
-          </div>
-        </div>
-
-        <div className="Text absolute w-full h-screen inset-0 text-white flex justify-between ">
-          <div className="UpperSection w-full h-screen flex  justify-between">
-            <div className="Heading relative w-fit  flex flex-col leading-24  lg:mt-28 md:mt-26 mt-8">
-            <h1 className="lg:text-[14vw] text-[26vw]  font-[Heading]  w-fit  lg:pl-8 pl-4  ">
-              SUYASH
-            </h1>
-          
-          </div>
-
-         <div className="NAV w-full h-30 flex gap-4 justify-end items-center pr-4 font-[SubHeading1]">
-          <div className=" border-white border-0 py-3 px-3 rounded-full text-black">
-            <h1>LET'S MAKE A DEAL</h1>
-          </div>
-          
-          
-         </div>
-          </div>
-        </div>
-
-  
-  */
-}

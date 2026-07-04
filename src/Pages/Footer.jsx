@@ -110,7 +110,7 @@ const Footer = () => {
             <h1 className=" flex flex-col text-right">SERGIO FX</h1>
           </div>
         </div>
-        <div className="TopCOl w-full lg:h-[40%] h-[20%] bg-[#FB6C20] flex justify-center items-center">
+        <div className="TopCOl w-full lg:h-[40%] h-[20%] bg-[#DB6507] flex justify-center items-center">
           <h1
             ref={HeadingRef}
             className=" uppercase font-[Heading] text-[#121013] lg:text-[22vw] text-[20vw] lg:mt-24 md:mt-12 mt-4"
