@@ -4,21 +4,26 @@ import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/all";
+
 gsap.registerPlugin(SplitText);
 
 const Footer = () => {
   const HeadingRef = useRef(null);
+  const HeadingMaskRef = useRef(null);
   const SubHeadingRef = useRef(null);
   const SectionRef = useRef(null);
-  
+
   const LeftHandRef = useRef(null);
   const RightHandRef = useRef(null);
 
   useGSAP(() => {
-    // 1. Text Splitting
+    // Split into words so each word can rise up independently
     const split = SplitText.create(HeadingRef.current, {
-      type: "chars",
+      type: "words",
     });
+
+    // Every word starts pushed down below the mask, fully hidden behind the "wall"
+    gsap.set(split.words, { yPercent: 120 });
 
     // 2. ScrollTrigger Timeline (For entries only)
     const tl = gsap.timeline({
@@ -37,15 +42,15 @@ const Footer = () => {
       duration: 3,
     });
 
-    tl.from(
-      split.chars,
+    // Cutout / mask reveal: no opacity, no blur — each word just rises up
+    // from behind the edge of its overflow-hidden container, one after another.
+    tl.to(
+      split.words,
       {
-        duration: 0.5,
-        yPercent: 50,
-        opacity: 0,
-        filter: "blur(4px)",
-        stagger: 0.08,
-        ease: "back.out",
+        yPercent: 0,
+        duration: 1.2,
+        stagger: 0.15,
+        ease: "power4.out",
       },
       "<",
     );
@@ -55,14 +60,13 @@ const Footer = () => {
         xPercent: -50,
         duration: 2,
         ease: "power3.out",
-    }, "<");
+    }, "<1");
 
     tl.from(RightHandRef.current, {
         xPercent: 50,
         duration: 2,
         ease: "power3.out",
     }, "<");
-
 
     // 3. Independent Floating Loops (Cinematic & Natural)
     // Left Hand Drift
@@ -85,7 +89,10 @@ const Footer = () => {
       ease: "sine.inOut"
     });
 
+    return () => split.revert();
+
   }, { scope: SectionRef }); // Good practice to scope useGSAP
+
   return (
     <section
       ref={SectionRef}
@@ -110,7 +117,10 @@ const Footer = () => {
             <h1 className=" flex flex-col text-right">SERGIO FX</h1>
           </div>
         </div>
-        <div className="TopCOl w-full lg:h-[40%] h-[20%] bg-[#DB6507] flex justify-center items-center">
+        <div
+          ref={HeadingMaskRef}
+          className="TopCOl w-full lg:h-[40%] h-[20%] bg-[#DB6507] flex justify-center items-center overflow-hidden relative"
+        >
           <h1
             ref={HeadingRef}
             className=" uppercase font-[Heading] text-[#121013] lg:text-[22vw] text-[20vw] lg:mt-24 md:mt-12 mt-4"
