@@ -22,8 +22,16 @@ const MenuCard = forwardRef((props, ref) => {
   const dragAccum = useRef(0);
   const arrowRevealed = useRef(false);
   const arrowBounceTween = useRef(null);
+const scrollVisible = useRef(true);
+  const scrollTextRef = useRef(null);
+const hasStartedReveal = useRef(false);
 
   const { contextSafe } = useGSAP();
+
+  gsap.set(scrollTextRef.current, {
+  opacity: 1,
+  y: 0,
+});
 
   // Split + hide chars once, on mount, before anything is ever visible
   useGSAP(() => {
@@ -163,6 +171,15 @@ const unlockScroll = () => {
       },
       "-=0.3"
     );
+
+    hasStartedReveal.current = false;
+
+scrollVisible.current = true;
+
+gsap.set(scrollTextRef.current, {
+  opacity: 1,
+  y: 0,
+});
   });
 
   // Fades the arrow in once the text reveal has fully finished, then starts
@@ -207,24 +224,49 @@ const unlockScroll = () => {
       preventDefault: true,
       wheelSpeed: 1,
       onChange: (self) => {
-        targetProgress.current += self.deltaY * 0.0004;
-        targetProgress.current = gsap.utils.clamp(0, 1, targetProgress.current);
+  targetProgress.current += self.deltaY * 0.0004;
+  targetProgress.current = gsap.utils.clamp(0, 1, targetProgress.current);
 
-        gsap.to(smooth, {
-          p: targetProgress.current,
-          duration: 0.9,
-          ease: "power3.out",
-          overwrite: true,
-          onUpdate: () => revealTween.progress(smooth.p),
-          onComplete: () => {
-            if (targetProgress.current >= 1) {
-              revealObserverRef.current?.disable();
-              // Text reveal is fully finished — bring in the arrow
-              revealArrow();
-            }
-          },
-        });
-      },
+  // Hide SCROLL once we leave the beginning
+  if (targetProgress.current > 0.02 && scrollVisible.current) {
+    scrollVisible.current = false;
+
+    gsap.to(scrollTextRef.current, {
+      opacity: 0,
+      y: -10,
+      duration: 0.3,
+      ease: "power2.out",
+      overwrite: true,
+    });
+  }
+
+  // Show SCROLL again when back at the start
+  if (targetProgress.current <= 0.02 && !scrollVisible.current) {
+    scrollVisible.current = true;
+
+    gsap.to(scrollTextRef.current, {
+      opacity: 1,
+      y: 0,
+      duration: 0.3,
+      ease: "power2.out",
+      overwrite: true,
+    });
+  }
+
+  gsap.to(smooth, {
+    p: targetProgress.current,
+    duration: 0.9,
+    ease: "power3.out",
+    overwrite: true,
+    onUpdate: () => revealTween.progress(smooth.p),
+    onComplete: () => {
+      if (targetProgress.current >= 1) {
+        revealObserverRef.current?.disable();
+        revealArrow();
+      }
+    },
+  });
+},
     });
 
     // Drag-to-close: dragging upward (bottom -> top) reverses everything
@@ -310,21 +352,34 @@ const unlockScroll = () => {
         </h1>
 
         <div
-          ref={contentRef}
-          className="absolute inset-0 w-full h-full text-black flex flex-col items-center justify-center text-center px-6"
-          style={{ opacity: 0, pointerEvents: "none" }}
-        >
-          <h1 className="font-[Heading] flex flex-col gap-1 uppercase lg:text-[4vw] md:text-[4vw] text-[6w]">
-            <span>A menu?</span>
-            <span>Yeah, I could've given you one.</span>
-            <span>But that would've made things way too easy</span>
-            <span>Some places deserve more than a quick click.</span>
-            <span>This one's meant to be explored.</span>
-            <span>Go ahead.</span>
-            <span>Drag the page up.</span>
-          </h1>
-          <img ref={arrowRef} className="lg:w-10 lg:h-10 w-8 h-8 md:w-10 md:h-10 " src="/arrowup.svg" alt="" />
-        </div>
+  ref={contentRef}
+  className="absolute inset-0 w-full h-full text-black flex flex-col items-center justify-center text-center px-6"
+  style={{ opacity: 0, pointerEvents: "none" }}
+>
+  <p
+    ref={scrollTextRef}
+    className="absolute uppercase tracking-[0.5em] text-[11px] font-[SubHeading]"
+  >
+    SCROLL
+  </p>
+
+  <h1 className="font-[Heading] flex flex-col gap-1 uppercase lg:text-[4vw] md:text-[4vw] text-[6vw]">
+    <span>A menu?</span>
+    <span>Yeah, I could've given you one.</span>
+    <span>But that would've made things way too easy</span>
+    <span>Some places deserve more than a quick click.</span>
+    <span>This one's meant to be explored.</span>
+    <span>Go ahead.</span>
+    <span>Drag the page up.</span>
+  </h1>
+
+  <img
+    ref={arrowRef}
+    className="lg:w-10 lg:h-10 w-8 h-8 md:w-10 md:h-10"
+    src="/arrowup.svg"
+    alt=""
+  />
+</div>
       </div>
     </section>
   );
