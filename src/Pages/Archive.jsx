@@ -133,7 +133,7 @@ const Archive = () => {
           <img
             ref={BgRef}
             className="w-full h-full object-cover"
-            src="/Images/Archive/Archive.png"
+            src="/Images/Archive/Archive.webp"
             alt=""
           />
         </div>

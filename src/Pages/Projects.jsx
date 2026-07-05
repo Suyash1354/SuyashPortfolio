@@ -6,42 +6,42 @@ const projects = [
     title: "Breaking Bad",
     subheading:
       "Created an immersive storytelling website with cinematic scroll-driven animations and seamless scene transitions inspired by Breaking Bad.",
-    image: "/Images/Projects/breakingbad.png",
+    image: "/Images/Projects/breakingbad.webp",
     link: "https://breakingbadshow.netlify.app",
   },
   {
     title: "Tapri",
     subheading:
       "Built a playful, animation-driven website featuring SVG path animations, scroll-triggered interactions, bold typography, and smooth micro-interactions.",
-    image: "/Images/Projects/tapri.png",
+    image: "/Images/Projects/tapri.webp",
     link: "https://vadapavtapari.netlify.app",
   },
   {
     title: "Annie Bloom",
     subheading:
       "Designed an interactive music portfolio featuring animated layouts, smooth transitions, and typography-focused UI inspired by modern creative websites.",
-    image: "/Images/Projects/anniebloom.png",
+    image: "/Images/Projects/anniebloom.webp",
     link: "https://annebloom.netlify.app",
   },
   {
     title: "Noir Denim",
     subheading:
       "Created a fashion-inspired brand website featuring editorial layouts, smooth animations, and visually engaging product storytelling.",
-    image: "/Images/Projects/noiredenim.png",
+    image: "/Images/Projects/noiredenim.webp",
     link: "https://noiredenim.netlify.app",
   },
   {
     title: "AOT-SAGA",
     subheading:
       "Created an immersive storytelling website inspired by Attack on Titan, featuring cinematic scroll-driven animations, seamless scene transitions, and interactive storytelling.",
-    image: "/Images/Projects/aotsaga.png",
+    image: "/Images/Projects/aotsaga.webp",
     link: "https://aotsaga.netlify.app",
   },
   {
     title: "Fracture Store",
     subheading:
       "Built a frontend-only hackathon project with animated product reveals, interactive navigation, and a modern sci-fi shopping experience.",
-    image: "/Images/Projects/fracturestore.png",
+    image: "/Images/Projects/fracturestore.webp",
     link: "https://fracturestore.netlify.app",
   },
 ];

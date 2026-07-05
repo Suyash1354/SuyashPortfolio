@@ -34,7 +34,7 @@
 
 body {
   --sb-track-color: #fffff;
-  --sb-thumb-color:  #121013;
+  --sb-thumb-color:  #D45206;
   --sb-size: 5px;
 }
 
@@ -59,3 +59,4 @@ body::-webkit-scrollbar-thumb {
                      var(--sb-track-color);
   }
 }
+

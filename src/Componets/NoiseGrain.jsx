@@ -2,11 +2,14 @@ import { useState, useEffect } from "react";
 
 const NoiseGrain = ({
   opacity = 0.5,
+  mobileOpacity = 0.20, // Lower opacity for smaller screens
   blendMode = "overlay",
   size = 4,
+  mobileSize = 1,       // Scales up the grain so it looks less dense on mobile
   type = "standard",
   contrast = 100,
   brightness = 100,
+  breakpoint = 768,     // Screen width (px) where mobile styles kick in
 }) => {
   const [noiseUrl, setNoiseUrl] = useState("");
 
@@ -67,25 +70,46 @@ const NoiseGrain = ({
     setNoiseUrl(canvas.toDataURL());
   }, [type]);
 
+  // Unique class name to prevent collisions if you use multiple noise layers
+  const className = "responsive-noise-layer";
+
   return (
     <div
+      className={className}
       style={{
         position: "absolute",
         inset: 0,
         zIndex: 999,
         pointerEvents: "none",
-        opacity,
-        mixBlendMode: blendMode,
         overflow: "hidden",
+        mixBlendMode: blendMode,
       }}
     >
+      {/* Dynamic CSS Injection to handle responsive styles cleanly without JS listeners */}
+      <style>{`
+        .${className} {
+          opacity: ${opacity};
+        }
+        .${className} > div {
+          background-size: ${128 * size}px;
+        }
+
+        @media (max-width: ${breakpoint}px) {
+          .${className} {
+            opacity: ${mobileOpacity};
+          }
+          .${className} > div {
+            background-size: ${128 * mobileSize}px;
+          }
+        }
+      `}</style>
+
       <div
         style={{
           width: "100%",
           height: "100%",
           backgroundImage: `url(${noiseUrl})`,
           backgroundRepeat: "repeat",
-          backgroundSize: `${128 * size}px`,
           imageRendering: "pixelated",
           filter: `contrast(${contrast}%) brightness(${brightness}%)`,
         }}

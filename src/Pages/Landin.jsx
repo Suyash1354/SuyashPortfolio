@@ -9,7 +9,8 @@ import TalkCard from "../Componets/TalkCard";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
-const Landin = () => {
+// 1. Accept the isLoaded prop from App.jsx
+const Landin = ({ isLoaded }) => {
   const SectionRef = useRef(null);
   const TopLineRef = useRef(null);
   const BottomLineRef = useRef(null);
@@ -23,6 +24,9 @@ const Landin = () => {
 
   useGSAP(
     () => {
+      // 2. Stop execution if the loader hasn't completed yet
+      if (!isLoaded) return;
+
       gsap.set(TopCenterRef.current, { borderRadius: "32px" });
 
       const tl = gsap.timeline();
@@ -82,7 +86,7 @@ const Landin = () => {
           y: 50,
           filter: "blur(10px)",
           duration: 1,
-          stagger: 0.5,
+          stagger: 0.05, // Tip: Adjusted down from 0.5 so individual letters roll in fluidly
           ease: "expo.out(2)",
         },
         "<",
@@ -96,10 +100,10 @@ const Landin = () => {
           ease: "expo.out",
           stagger: 0.5,
         },
-        "<3.5"
+        "<1.5", // Tip: Adjusted timeline offset slightly so clipPaths don't wait too long after letters start animating
       );
     },
-    { scope: SectionRef },
+    { scope: SectionRef, dependencies: [isLoaded] }, // 3. Pass isLoaded as a dependency to re-run hook when state flips
   );
 
   return (
@@ -115,12 +119,13 @@ const Landin = () => {
         />
         <div className="BG overflow-hidden z-0">
           <LiquidBackground
-            imageSrc="Images/Bg1.png"
+            imageSrc="Images/Bg1.webp"
             className="lg:w-full lg:h-screen w-full h-screen"
           />
         </div>
 
-        <div className="CONTENT w-full h-screen absolute inset-0 overflow-hidden">
+        {/* 4. Keep content invisible until ready to prevent flash of unstyled layout (FOUC) */}
+        <div className={`CONTENT w-full h-screen absolute inset-0 overflow-hidden transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
           <div className="UPPEER-SECTION w-full h-[50%] ">
             <div className="TopLine-Container">
               <div ref={TopLineRef} className="TOP-LINE flex justify-end">
@@ -128,12 +133,12 @@ const Landin = () => {
               </div>
 
               <div className="TOP-CENTER  absolute -top-4 left-1/2 cursor-pointer">
-  <MenuCard ref={TopCenterRef} />
-</div>
+                <MenuCard ref={TopCenterRef} />
+              </div>
             </div>
 
             <div className=" ABOVE lg:block ">
-              <div className="  w-full  flex justify-center relative  ">
+              <div className="  w-full  flex justify-center relative   ">
                 <div
                   ref={FirstClipRef}
                   style={{
@@ -213,8 +218,8 @@ const Landin = () => {
               </div>
 
               <div className="TOP-CENTER  absolute -bottom-4 right-1/2 cursor-pointer">
-  <TalkCard ref={BottomCenterRef} />
-</div>
+                <TalkCard ref={BottomCenterRef} />
+              </div>
             </div>
           </div>
         </div>

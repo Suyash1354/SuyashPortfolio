@@ -139,7 +139,6 @@ const scaleDown = (ref)=>{
           trigger: SectionRef.current,
           start: "top top",
           end: "+=200 ",
-          markers: true,
           pin:true,
         },
       });
@@ -200,7 +199,7 @@ const scaleDown = (ref)=>{
       />
       <img
         ref={FloatingRef}
-        src="/Images/Floating.png"
+        src="/Images/Floating.webp"
         alt="Floating decoration"
         className="absolute lg:w-[18vw] md:w-[40vw] w-[50vw] lg:bottom-20 md:bottom-30 bottom-40  left-1/2  -translate-x-1/2  object-contain z-50 pointer-events-none"
       />
@@ -209,7 +208,7 @@ const scaleDown = (ref)=>{
         {/* Story 1 - Left */}
         <img
           ref={story1Ref}
-          src="/Images/HoverImages/Story1.png"
+          src="/Images/HoverImages/Story1.webp"
           alt=""
           className="absolute -left-1 bg top-1/2 -translate-y-1/2 lg:w-fit h-screen object-contain -scale-x-100 "
         />
@@ -217,7 +216,7 @@ const scaleDown = (ref)=>{
         {/* Story 2 - Right */}
         <img
           ref={story2Ref}
-          src="/Images/HoverImages/Story2.png"
+          src="/Images/HoverImages/Story2.webp"
           alt=""
           className="absolute right-0 top-1/2 -translate-y-1/2 lg:w-fit h-screen object-contain "
         />
@@ -225,7 +224,7 @@ const scaleDown = (ref)=>{
         {/* Brand 1 - Top Left */}
         <img
           ref={brand1Ref}
-          src="/Images/HoverImages/Brand1.png"
+          src="/Images/HoverImages/Brand1.webp"
           alt=""
           className="absolute top-0 left-0 w-80 h-80 rotate-120 object-contain "
         />
@@ -233,7 +232,7 @@ const scaleDown = (ref)=>{
         {/* Brand 2 - Bottom Right */}
         <img
           ref={brand2Ref}
-          src="/Images/HoverImages/Brand2.png"
+          src="/Images/HoverImages/Brand2.webp"
           alt=""
           className="absolute bottom-0 right-0 w-80 h-80 rotate-40 object-contain "
         />
@@ -241,7 +240,7 @@ const scaleDown = (ref)=>{
         {/* Product 1 - Top Right */}
         <img
           ref={product1Ref}
-          src="/Images/HoverImages/Product1.png"
+          src="/Images/HoverImages/Product1.webp"
           alt=""
           className="absolute top-0 right-40 w-80 h-80 object-contain "
         />
@@ -249,7 +248,7 @@ const scaleDown = (ref)=>{
         {/* Product 2 - Bottom Left */}
         <img
           ref={product2Ref}
-          src="/Images/HoverImages/Product2.png"
+          src="/Images/HoverImages/Product2.webp"
           alt=""
           className="absolute bottom-0 left-40 w-80 h-80 object-contain "
         />
@@ -257,7 +256,7 @@ const scaleDown = (ref)=>{
         {/* Person 1 - Top Center */}
         <img
           ref={person1Ref}
-          src="/Images/HoverImages/Person1.png"
+          src="/Images/HoverImages/Person1.webp"
           alt=""
           className="absolute -top-2 left-1/2 -translate-x-1/2 w-80 h-80 object-contain -scale-y-100"
         />
@@ -265,7 +264,7 @@ const scaleDown = (ref)=>{
         {/* Person 2 - Bottom Center */}
         <img
           ref={person2Ref}
-          src="/Images/HoverImages/Person2.png"
+          src="/Images/HoverImages/Person2.webp"
           alt=""
           className="absolute -bottom-0 left-1/2 -translate-x-1/2 w-80 h-80 object-contain"
         />
@@ -337,7 +336,7 @@ const scaleDown = (ref)=>{
             >
               <img
                 className="lg:w-18 lg:h-18 md:w-12 md:h-12 w-10 h-10 "
-                src="/Images/drowning.png"
+                src="/Images/drowning.webp"
                 alt=""
               />
               <h1 className=" font-[SubHeading] lg:text-[1vw] md:text-[2.5vw] text-[3vw] ">
@@ -345,7 +344,7 @@ const scaleDown = (ref)=>{
               </h1>
               <img
                 className="lg:w-18 lg:h-18 md:w-12 md:h-12 w-10 h-10 -scale-x-100"
-                src="/Images/drowning.png"
+                src="/Images/drowning.webp"
                 alt=""
               />
             </div>
@@ -363,7 +362,7 @@ const scaleDown = (ref)=>{
         <div className="w-full h-[40%]">
           <img
             className="w-full h-full object-center object-cover"
-            src="/Images/Office.jpeg"
+            src="/Images/Office.webp"
             alt=""
           />
         </div>
