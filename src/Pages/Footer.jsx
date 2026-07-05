@@ -123,7 +123,7 @@ const Footer = () => {
         </div>
         <div className="HandImages absolute inset-0">
             <img ref={LeftHandRef} src="/Images/Footer/LeftHand.webp" alt="" className=" absolute left-0 lg:top-0  top-40 origin-left" />
-            <img ref={RightHandRef} src="/Images/Footer/RightHand.webp" alt="" className=" absolute right-0 lg:top-0  top-40 origin-right" />
+            <img ref={RightHandRef} src="/Images/Footer/RightHand.webp" alt="" className=" absolute -right-2 lg:top-0  top-40 origin-right" />
         </div>
       </div>
     </section>

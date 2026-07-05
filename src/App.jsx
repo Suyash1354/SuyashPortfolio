@@ -12,12 +12,13 @@ const App = () => {
 
   return (
     <>
-      {/* Real loader: runs purely on window asset fulfillment signals */}
-      {loading && <Loader onFinish={() => setLoading(false)} />}
+      {/* 1. Fixed prop name to match minDuration inside Loader component */}
+      {loading && <Loader onFinish={() => setLoading(false)} minDuration={5000} />}
 
       <LenisSmoothScroll>
         <TrailCursor/>
         <main className='w-full min-h-screen bg-black selection:bg-[#DB6507] selection:text-white'>
+          {/* 2. Pass the loading state down to the Landing page */}
           <Landin isLoaded={!loading} />
           <RaiseHell/>
           <Archive/>

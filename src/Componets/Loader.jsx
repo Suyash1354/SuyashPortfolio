@@ -107,6 +107,8 @@ const Loader = ({ onFinish }) => {
         WHAT'S THE RUSH?
       </h1>
 
+      
+
       <style>{`
         .loader-strip {
           stroke-dasharray: 2200;
