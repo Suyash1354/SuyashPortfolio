@@ -258,27 +258,33 @@ const TalkCard = forwardRef((props, ref) => {
       ease: "power2.out",
     });
 
-    dragObserverRef.current = Observer.create({
-      target: window,
-      type: "touch,pointer",
-      dragMinimum: 2,
-      onPress: () => {
-        dragAccum.current = 0;
-      },
-      onDrag: (self) => {
-        if (self.deltaY > 0) {
-          dragAccum.current += self.deltaY;
-        }
+    // Detect if device supports physical touch inputs
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
-        const CLOSE_THRESHOLD = 120;
-        if (dragAccum.current > CLOSE_THRESHOLD) {
-          closeMenu();
-        }
-      },
-      onRelease: () => {
-        dragAccum.current = 0;
-      },
-    });
+    // Drag-to-close: ONLY initialized on Desktop (Non-touch devices)
+    if (!isTouchDevice) {
+      dragObserverRef.current = Observer.create({
+        target: window,
+        type: "pointer",
+        dragMinimum: 2,
+        onPress: () => {
+          dragAccum.current = 0;
+        },
+        onDrag: (self) => {
+          if (self.deltaY > 0) {
+            dragAccum.current += self.deltaY;
+          }
+
+          const CLOSE_THRESHOLD = 120;
+          if (dragAccum.current > CLOSE_THRESHOLD) {
+            closeMenu();
+          }
+        },
+        onRelease: () => {
+          dragAccum.current = 0;
+        },
+      });
+    }
   });
 
   const startReveal = contextSafe(() => {
@@ -395,15 +401,30 @@ const TalkCard = forwardRef((props, ref) => {
       </div>
 
       {/* Center Heading */}
-      <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-        <h1
-          ref={headingRef}
-          className="font-[Heading] uppercase text-[12vw] leading-none text-center"
-        >
-          <span>ALRIGHT...</span>
-          <span>TALK</span>
-        </h1>
-      </div>
+      {/* Center Heading */}
+<div className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
+  <h1
+    ref={headingRef}
+    className="font-[Heading] uppercase text-[12vw] leading-none text-center"
+  >
+    <span>ALRIGHT...</span>
+    <span>TALK</span>
+  </h1>
+
+  {/* Arrow: below heading on mobile, repositioned into bottom row on desktop */}
+  <div className="mt-6 md:mt-0 md:absolute md:bottom-6 md:left-1/2 md:-translate-x-1/2 flex items-center justify-center px-2">
+    <img
+      ref={arrowRef}
+      src="/arrowup.svg"
+      alt="Close"
+      className="w-8 h-8 cursor-pointer"
+      onClick={(e) => {
+        e.stopPropagation();
+        closeMenu();
+      }}
+    />
+  </div>
+</div>
 
       {/* Bottom Nav: text-only columns stay pointer-events-none (nothing clickable in them);
           only the arrow toggles pointer-events via GSAP */}
@@ -417,19 +438,7 @@ const TalkCard = forwardRef((props, ref) => {
           <span>A brand?</span>
         </div>
 
-        {/* Center Arrow */}
-        <div className="flex items-center justify-center self-center px-2">
-          <img
-            ref={arrowRef}
-            src="/arrowup.svg"
-            alt="Close"
-            className="w-8 h-8 cursor-pointer"
-            onClick={(e) => {
-              e.stopPropagation();
-              closeMenu();
-            }}
-          />
-        </div>
+        
 
         {/* Right Column (Mobile: stacked | Desktop: horizontal with big gap) */}
         <div className="flex flex-col items-center gap-1 md:flex-row md:gap-12 text-right md:text-left">

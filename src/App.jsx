@@ -12,8 +12,8 @@ const App = () => {
 
   return (
     <>
-      {/* 1. Fixed prop name to match minDuration inside Loader component */}
-      {loading && <Loader onFinish={() => setLoading(false)} minDuration={5000} />}
+
+{loading && <Loader onFinish={() => setLoading(false)} />}
 
       <LenisSmoothScroll>
         <TrailCursor/>

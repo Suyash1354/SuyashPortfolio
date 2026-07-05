@@ -43,12 +43,8 @@ const generatePath = () => {
 };
 
 // Added default value for minDuration in case it's not passed
-const Loader = ({ onFinish, minDuration = 5000 }) => {
+const Loader = ({ onFinish }) => {
   const [hide, setHide] = useState(false);
-  
-  // Use refs to track status across async timeouts without re-renders
-  const isLoadedRef = useRef(false);
-  const isTimeUpRef = useRef(false);
 
   const strips = useMemo(
     () =>
@@ -64,43 +60,25 @@ const Loader = ({ onFinish, minDuration = 5000 }) => {
   useEffect(() => {
     let unmountTimeout;
 
-    // This handles checking if BOTH conditions are met before fading out
-    const attemptDismissal = () => {
-      if (isLoadedRef.current && isTimeUpRef.current) {
-        setHide(true);
-        // Wait for CSS opacity transition (700ms) to complete before unmounting
-        unmountTimeout = setTimeout(() => {
-          if (onFinish) onFinish();
-        }, 700);
-      }
-    };
-
-    // 1. Start the minimum duration timer
-    const timer = setTimeout(() => {
-      isTimeUpRef.current = true;
-      attemptDismissal();
-    }, minDuration);
-
-    // 2. Monitor actual network/window load status
-    const handleWindowLoad = () => {
-      isLoadedRef.current = true;
-      attemptDismissal();
+    const dismiss = () => {
+      setHide(true);
+      // Wait for CSS opacity transition (700ms) to complete before unmounting
+      unmountTimeout = setTimeout(() => {
+        if (onFinish) onFinish();
+      }, 700);
     };
 
     if (document.readyState === "complete") {
-      isLoadedRef.current = true;
-      attemptDismissal();
+      dismiss();
     } else {
-      window.addEventListener("load", handleWindowLoad);
+      window.addEventListener("load", dismiss);
     }
 
-    // Cleanup timers and events
     return () => {
-      clearTimeout(timer);
       clearTimeout(unmountTimeout);
-      window.removeEventListener("load", handleWindowLoad);
+      window.removeEventListener("load", dismiss);
     };
-  }, [onFinish, minDuration]);
+  }, [onFinish]);
 
   return (
     <div

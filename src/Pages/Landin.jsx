@@ -69,10 +69,10 @@ const Landin = ({ isLoaded }) => {
 
       tl.from([HeadingRef.current, BottomInfoRef.current], {
         opacity: 0,
-        filter: "blur(5px)",
+        filter: "blur(10px)",
         duration: 2,
         ease: "power3.out",
-        stagger: 0.5,
+        stagger: 1,
       });
 
       const split = new SplitText(SuyashRef.current, {
@@ -84,8 +84,8 @@ const Landin = ({ isLoaded }) => {
         {
           opacity: 0,
           y: 50,
-          filter: "blur(10px)",
-          duration: 1,
+          filter: "blur(4px)",
+          duration: 2,
           stagger: 0.05, // Tip: Adjusted down from 0.5 so individual letters roll in fluidly
           ease: "expo.out(2)",
         },

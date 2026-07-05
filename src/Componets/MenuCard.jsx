@@ -18,22 +18,17 @@ const MenuCard = forwardRef((props, ref) => {
   const dragObserverRef = useRef(null);
   const targetProgress = useRef(0);
   const scrollYRef = useRef(0);
-  const origRect = useRef(null); // pill's original position/size, for reversing back to it
+  const origRect = useRef(null); 
   const dragAccum = useRef(0);
   const arrowRevealed = useRef(false);
   const arrowBounceTween = useRef(null);
-const scrollVisible = useRef(true);
+  const scrollVisible = useRef(true);
   const scrollTextRef = useRef(null);
-const hasStartedReveal = useRef(false);
+  const hasStartedReveal = useRef(false);
 
   const { contextSafe } = useGSAP();
 
-  gsap.set(scrollTextRef.current, {
-  opacity: 1,
-  y: 0,
-});
-
-  // Split + hide chars once, on mount, before anything is ever visible
+  // Split + hide chars once, on mount
   useGSAP(() => {
     const split = new SplitText(contentRef.current.querySelectorAll("span"), {
       type: "chars",
@@ -41,39 +36,40 @@ const hasStartedReveal = useRef(false);
     });
     charsRef.current = split.chars;
     gsap.set(split.chars, { opacity: 0 });
-
-    // Arrow starts hidden and slightly lowered, waiting for the reveal to finish
     gsap.set(arrowRef.current, { opacity: 0, y: 12 });
+
+    gsap.set(scrollTextRef.current, {
+      opacity: 1,
+      y: 0,
+    });
 
     return () => split.revert();
   }, { scope: contentRef });
 
- const lockScroll = () => {
-  scrollYRef.current = window.scrollY;
+  const lockScroll = () => {
+    scrollYRef.current = window.scrollY;
+    const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth;
 
-  // Measure the scrollbar so removing it doesn't shift layout
-  const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollYRef.current}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
 
-  document.body.style.position = "fixed";
-  document.body.style.top = `-${scrollYRef.current}px`;
-  document.body.style.left = "0";
-  document.body.style.right = "0";
-  document.body.style.width = "100%";
+    if (scrollBarWidth > 0) {
+      document.body.style.paddingRight = `${scrollBarWidth}px`;
+    }
+  };
 
-  if (scrollBarWidth > 0) {
-    document.body.style.paddingRight = `${scrollBarWidth}px`;
-  }
-};
-
-const unlockScroll = () => {
-  document.body.style.position = "";
-  document.body.style.top = "";
-  document.body.style.left = "";
-  document.body.style.right = "";
-  document.body.style.width = "";
-  document.body.style.paddingRight = "";
-  window.scrollTo(0, scrollYRef.current);
-};
+  const unlockScroll = () => {
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    document.body.style.paddingRight = "";
+    window.scrollTo(0, scrollYRef.current);
+  };
 
   const handleMouseEnter = () => {
     if (isOpening.current || isOpen.current) return;
@@ -92,13 +88,11 @@ const unlockScroll = () => {
     dragObserverRef.current = null;
   };
 
-  // Reverses the entire open sequence back to the resting pill state
   const closeMenu = contextSafe(() => {
     if (!isOpen.current) return;
     isOpen.current = false;
     killAllObservers();
 
-    // Reset arrow so it's hidden again next time the menu opens
     arrowBounceTween.current?.kill();
     arrowBounceTween.current = null;
     arrowRevealed.current = false;
@@ -110,7 +104,6 @@ const unlockScroll = () => {
 
     const tl = gsap.timeline({
       onComplete: () => {
-        // Clear inline fixed-positioning styles so it returns to normal flow
         gsap.set(ref.current, {
           position: "",
           top: "",
@@ -126,7 +119,6 @@ const unlockScroll = () => {
       },
     });
 
-    // 1. Characters vanish quickly
     tl.to(chars, {
       opacity: 0,
       stagger: 0.01,
@@ -134,7 +126,6 @@ const unlockScroll = () => {
       ease: "power1.in",
     });
 
-    // 2. Content container fades out
     tl.to(
       contentRef.current,
       {
@@ -146,7 +137,6 @@ const unlockScroll = () => {
       "<0.1"
     );
 
-    // 3. Card shrinks back to its original pill position/size
     tl.to(
       ref.current,
       {
@@ -161,7 +151,6 @@ const unlockScroll = () => {
       "<0.1"
     );
 
-    // 4. "Menu" text fades back in near the end of the shrink
     tl.to(
       textRef.current,
       {
@@ -173,17 +162,14 @@ const unlockScroll = () => {
     );
 
     hasStartedReveal.current = false;
+    scrollVisible.current = true;
 
-scrollVisible.current = true;
-
-gsap.set(scrollTextRef.current, {
-  opacity: 1,
-  y: 0,
-});
+    gsap.set(scrollTextRef.current, {
+      opacity: 1,
+      y: 0,
+    });
   });
 
-  // Fades the arrow in once the text reveal has fully finished, then starts
-  // a continuous idle bounce loop
   const revealArrow = contextSafe(() => {
     if (arrowRevealed.current) return;
     arrowRevealed.current = true;
@@ -204,7 +190,7 @@ gsap.set(scrollTextRef.current, {
     });
   });
 
-  const startReveal = contextSafe(() => {
+const startReveal = contextSafe(() => {
     const chars = charsRef.current;
     if (!chars.length) return;
 
@@ -217,81 +203,91 @@ gsap.set(scrollTextRef.current, {
 
     const smooth = { p: 0 };
 
-    // Forward reveal via wheel/scroll
+    // 1. Forward reveal via wheel AND touch (Allows scrolling to reveal spans on mobile)
     revealObserverRef.current = Observer.create({
       target: window,
-      type: "wheel,touch,pointer",
+      type: "wheel,touch,pointer", 
       preventDefault: true,
       wheelSpeed: 1,
       onChange: (self) => {
-  targetProgress.current += self.deltaY * 0.0004;
-  targetProgress.current = gsap.utils.clamp(0, 1, targetProgress.current);
+        // 👇 REPLACE FROM HERE...
+        const isTouchEvent = self.event.type.startsWith("touch") || self.event.type.startsWith("pointer");
+        const normalizedDeltaY = isTouchEvent ? -self.deltaY : self.deltaY;
 
-  // Hide SCROLL once we leave the beginning
-  if (targetProgress.current > 0.02 && scrollVisible.current) {
-    scrollVisible.current = false;
+        targetProgress.current += normalizedDeltaY * 0.0004;
+        // 👆 ...TO HERE (this replaces your old `targetProgress.current += self.deltaY * 0.0004;` line)
 
-    gsap.to(scrollTextRef.current, {
-      opacity: 0,
-      y: -10,
-      duration: 0.3,
-      ease: "power2.out",
-      overwrite: true,
-    });
-  }
+        targetProgress.current = gsap.utils.clamp(0, 1, targetProgress.current);
 
-  // Show SCROLL again when back at the start
-  if (targetProgress.current <= 0.02 && !scrollVisible.current) {
-    scrollVisible.current = true;
-
-    gsap.to(scrollTextRef.current, {
-      opacity: 1,
-      y: 0,
-      duration: 0.3,
-      ease: "power2.out",
-      overwrite: true,
-    });
-  }
-
-  gsap.to(smooth, {
-    p: targetProgress.current,
-    duration: 0.9,
-    ease: "power3.out",
-    overwrite: true,
-    onUpdate: () => revealTween.progress(smooth.p),
-    onComplete: () => {
-      if (targetProgress.current >= 1) {
-        revealObserverRef.current?.disable();
-        revealArrow();
-      }
-    },
-  });
-},
-    });
-
-    // Drag-to-close: dragging upward (bottom -> top) reverses everything
-    dragObserverRef.current = Observer.create({
-      target: window,
-      type: "touch,pointer",
-      dragMinimum: 2,
-      onPress: () => {
-        dragAccum.current = 0;
-      },
-      onDrag: (self) => {
-        // self.deltaY is negative when moving upward
-        if (self.deltaY < 0) {
-          dragAccum.current += -self.deltaY;
+        if (targetProgress.current > 0.02 && scrollVisible.current) {
+          scrollVisible.current = false;
+          gsap.to(scrollTextRef.current, {
+            opacity: 0,
+            y: -10,
+            duration: 0.3,
+            ease: "power2.out",
+            overwrite: true,
+          });
         }
 
-        const CLOSE_THRESHOLD = 120; // px of upward drag needed to trigger close
-        if (dragAccum.current > CLOSE_THRESHOLD) {
-          closeMenu();
+        if (targetProgress.current <= 0.02 && !scrollVisible.current) {
+          scrollVisible.current = true;
+          gsap.to(scrollTextRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 0.3,
+            ease: "power2.out",
+            overwrite: true,
+          });
         }
-      },
-      onRelease: () => {
-        dragAccum.current = 0;
+
+       gsap.to(smooth, {
+          p: targetProgress.current,
+          duration: 0.9,
+          ease: "power3.out",
+          overwrite: true,
+          onUpdate: () => {
+            revealTween.progress(smooth.p);
+            // Reveal arrow earlier — once mostly scrolled through, not just at 100%
+            if (smooth.p > 0.7 && !arrowRevealed.current) {
+              revealArrow();
+            }
+          },
+          onComplete: () => {
+            if (targetProgress.current >= 1) {
+              revealObserverRef.current?.disable();
+            }
+          },
+        });
       },
     });
+
+    // Detect if device supports physical touch inputs 
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
+    // 2. Drag-to-close: ONLY initialized on Desktop (Non-touch devices)
+    if (!isTouchDevice) {
+      dragObserverRef.current = Observer.create({
+        target: window,
+        type: "pointer", 
+        dragMinimum: 2,
+        onPress: () => {
+          dragAccum.current = 0;
+        },
+        onDrag: (self) => {
+          if (self.deltaY < 0) {
+            dragAccum.current += -self.deltaY;
+          }
+          const CLOSE_THRESHOLD = 120;
+          if (dragAccum.current > CLOSE_THRESHOLD) {
+            closeMenu();
+          }
+        },
+        onRelease: () => {
+          dragAccum.current = 0;
+        },
+      });
+    }
   });
 
   const scaleUp = contextSafe(() => {
@@ -303,7 +299,7 @@ gsap.set(scrollTextRef.current, {
     gsap.set(ref.current, { y: 0 });
 
     const rect = ref.current.getBoundingClientRect();
-    origRect.current = rect; // store so we can animate back to it later
+    origRect.current = rect;
 
     gsap.set(ref.current, {
       position: "fixed",
@@ -339,7 +335,7 @@ gsap.set(scrollTextRef.current, {
   });
 
   return (
-    <section className="w-full flex justify-center items-start  left-0 right-0 z-[9998]">
+    <section className="w-full flex justify-center items-start left-0 right-0 z-[9998]">
       <div
         ref={ref}
         onMouseEnter={handleMouseEnter}
@@ -352,34 +348,38 @@ gsap.set(scrollTextRef.current, {
         </h1>
 
         <div
-  ref={contentRef}
-  className="absolute inset-0 w-full h-full text-black flex flex-col items-center justify-center text-center px-6"
-  style={{ opacity: 0, pointerEvents: "none" }}
->
-  <p
-    ref={scrollTextRef}
-    className="absolute uppercase tracking-[0.5em] text-[11px] font-[SubHeading]"
-  >
-    SCROLL
-  </p>
+          ref={contentRef}
+          className="absolute inset-0 w-full h-full text-black flex flex-col items-center justify-center text-center px-6"
+          style={{ opacity: 0, pointerEvents: "none" }}
+        >
+          <p
+            ref={scrollTextRef}
+            className="absolute uppercase tracking-[0.5em] text-[11px] font-[SubHeading]"
+          >
+            SCROLL
+          </p>
 
-  <h1 className="font-[Heading] flex flex-col gap-1 uppercase lg:text-[4vw] md:text-[4vw] text-[6vw]">
-    <span>A menu?</span>
-    <span>Yeah, I could've given you one.</span>
-    <span>But that would've made things way too easy</span>
-    <span>Some places deserve more than a quick click.</span>
-    <span>This one's meant to be explored.</span>
-    <span>Go ahead.</span>
-    <span>Drag the page up.</span>
-  </h1>
+          <h1 className="font-[Heading] flex flex-col gap-1 uppercase lg:text-[4vw] md:text-[4vw] text-[5vw]">
+            <span>A menu?</span>
+            <span>Yeah, I could've given you one.</span>
+            <span>But that would've made things way too easy</span>
+            <span>Some places deserve more than a quick click.</span>
+            <span>This one's meant to be explored.</span>
+            <span>Go ahead.</span>
+            <span className="lg:block hidden">Drag the page up.</span>
+          </h1>
 
-  <img
-    ref={arrowRef}
-    className="lg:w-10 lg:h-10 w-8 h-8 md:w-10 md:h-10"
-    src="/arrowup.svg"
-    alt=""
-  />
-</div>
+          <img
+            ref={arrowRef}
+            className="lg:w-10 lg:h-10 w-8 h-8 md:w-10 md:h-10 cursor-pointer pointer-events-auto"
+            src="/arrowup.svg"
+            alt="Close Menu Arrow"
+            onClick={(e) => {
+              e.stopPropagation(); // Stops scaleUp container click from instantly refiring
+              closeMenu();
+            }}
+          />
+        </div>
       </div>
     </section>
   );
