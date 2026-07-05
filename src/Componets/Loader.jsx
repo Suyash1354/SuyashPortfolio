@@ -42,9 +42,23 @@ const generatePath = () => {
   return `M ${start.x} ${start.y} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${end.x} ${end.y}`;
 };
 
-// Added default value for minDuration in case it's not passed
+// Detect whether this page load was a reload vs a fresh navigation
+const getNavigationType = () => {
+  const [entry] = performance.getEntriesByType("navigation");
+  if (entry) return entry.type; // "navigate" | "reload" | "back_forward" | "prerender"
+  // Fallback for older browsers
+  if (performance.navigation) {
+    return performance.navigation.type === 1 ? "reload" : "navigate";
+  }
+  return "navigate";
+};
+
+const FAKE_TOTAL_DURATION = 5000; // total time to show loader on fresh visits
+const FAKE_THRESHOLD = 3000; // only pad out if real load finishes before this
+
 const Loader = ({ onFinish }) => {
   const [hide, setHide] = useState(false);
+  const startTimeRef = useRef(null);
 
   const strips = useMemo(
     () =>
@@ -59,24 +73,46 @@ const Loader = ({ onFinish }) => {
 
   useEffect(() => {
     let unmountTimeout;
+    let paddingTimeout;
+    startTimeRef.current = performance.now();
 
     const dismiss = () => {
       setHide(true);
-      // Wait for CSS opacity transition (700ms) to complete before unmounting
       unmountTimeout = setTimeout(() => {
         if (onFinish) onFinish();
       }, 700);
     };
 
+    const handleRealLoad = () => {
+      const isReload = getNavigationType() === "reload";
+      const elapsed = performance.now() - startTimeRef.current;
+
+      if (isReload) {
+        // Reload while surfing: no fake padding, dismiss as soon as actually loaded
+        dismiss();
+        return;
+      }
+
+      if (elapsed < FAKE_THRESHOLD) {
+        // Fresh visit AND loaded fast: pad out to the full fake duration
+        const remaining = FAKE_TOTAL_DURATION - elapsed;
+        paddingTimeout = setTimeout(dismiss, remaining);
+      } else {
+        // Fresh visit but took a while to load: just dismiss, no extra padding
+        dismiss();
+      }
+    };
+
     if (document.readyState === "complete") {
-      dismiss();
+      handleRealLoad();
     } else {
-      window.addEventListener("load", dismiss);
+      window.addEventListener("load", handleRealLoad);
     }
 
     return () => {
       clearTimeout(unmountTimeout);
-      window.removeEventListener("load", dismiss);
+      clearTimeout(paddingTimeout);
+      window.removeEventListener("load", handleRealLoad);
     };
   }, [onFinish]);
 
@@ -112,24 +148,23 @@ const Loader = ({ onFinish }) => {
         WHAT'S THE RUSH?
       </h1>
 
-     <style>{`
-  .loader-strip {
-    stroke-dasharray: 2200;
-    stroke-dashoffset: 2200;
-    /* Changed 'forwards' to 'infinite alternate' so they loop dynamically */
-    animation: draw-in var(--draw-dur) var(--draw-delay) ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 6px rgba(219, 101, 7, 0.35));
-  }
+      <style>{`
+        .loader-strip {
+          stroke-dasharray: 2200;
+          stroke-dashoffset: 2200;
+          animation: draw-in var(--draw-dur) var(--draw-delay) ease-in-out infinite alternate;
+          filter: drop-shadow(0 0 6px rgba(219, 101, 7, 0.35));
+        }
 
-  @keyframes draw-in {
-    0% {
-      stroke-dashoffset: 2200;
-    }
-    100% {
-      stroke-dashoffset: 0;
-    }
-  }
-`}</style>
+        @keyframes draw-in {
+          0% {
+            stroke-dashoffset: 2200;
+          }
+          100% {
+            stroke-dashoffset: 0;
+          }
+        }
+      `}</style>
     </div>
   );
 };

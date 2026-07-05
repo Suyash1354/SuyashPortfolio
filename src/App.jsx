@@ -13,7 +13,7 @@ const App = () => {
   return (
     <>
 
-{loading && <Loader onFinish={() => setLoading(false)} />}
+{loading && <Loader onFinish={() => setLoading(false)} minDuration={5000} />}
 
       <LenisSmoothScroll>
         <TrailCursor/>
