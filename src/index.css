@@ -60,3 +60,16 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
+@media (min-width: 1024px) and (max-height: 800px) {
+  .Container .TopCOl.overflow-hidden h1 {
+    font-size: min(22vw, 38vh);
+    line-height: 1;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  .Container .HandImages img {
+    width: min(50vw, 90vh);
+    height: auto;
+  }
+}

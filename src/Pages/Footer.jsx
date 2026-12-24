@@ -27,7 +27,7 @@ const Footer = () => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: SectionRef.current,
-        start: "top top",
+        start: "top 60%",
         end: "bottom bottom",
   
       },
